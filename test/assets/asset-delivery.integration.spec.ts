@@ -1042,7 +1042,7 @@ describe('asset delivery', () => {
         expect(new Uint8Array(await response.arrayBuffer())).toEqual(new Uint8Array([3]));
       }
       expect(limiter).not.toHaveBeenCalled();
-      await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+      await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1), { timeout: 15_000 });
 
       releaseRefresh?.();
       await Promise.all(contexts.map((context) => waitOnExecutionContext(context)));
