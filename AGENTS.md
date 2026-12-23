@@ -40,7 +40,7 @@ The Worker validates requests, proxies Roblox asset delivery, applies layered ca
 - Preserve MPL-2.0 source headers.
 - Never commit credentials, tokens, private asset IDs, private fixtures, or production configuration.
 - Never edit `worker-configuration.d.ts` manually; regenerate it with `pnpm cf-typegen`.
-- Never run `pnpm deploy` unless explicitly requested.
+- Never run `pnpm ship` or `pnpm run deploy` unless explicitly requested.
 - Update the documentation that owns changed public or operational behavior, and do not lower coverage thresholds to make tests pass.
 - Broader Rayfield documentation belongs in `SiriusSoftwareLtd/docs`. <!-- user-specified -->
 
@@ -107,5 +107,5 @@ BREAKING CHANGE: asset cache keys now use the canonical v2 identity.
 - [`docs/api.md`](docs/api.md) — read before changing routes, request validation, batch behavior, caching, upstream behavior, or response contracts.
 - [`docs/runtime-configuration.md`](docs/runtime-configuration.md) — read before changing Cloudflare bindings, variables, secrets, or runtime settings.
 - [`docs/asset-rollout-flags.md`](docs/asset-rollout-flags.md) — read before changing asset resilience flags, rollout dependencies, or fallback behavior.
-- [`docs/cd-secrets.md`](docs/cd-secrets.md) — read before changing deployment or GitHub environment requirements.
+- [`docs/cd-secrets.md`](docs/cd-secrets.md) — read before changing how the Worker is deployed.
 - [`SECURITY.md`](SECURITY.md) — read before changing security-sensitive behavior or handling vulnerability reports.

@@ -6,6 +6,7 @@
   "license": "MPL-2.0",
   "scripts": {
     "deploy": "wrangler deploy",
+    "ship": "bash scripts/ship.sh",
     "dev": "cross-env X_LOCAL_OBSERVABILITY=true wrangler dev",
     "start": "wrangler dev",
     "test": "vitest run",

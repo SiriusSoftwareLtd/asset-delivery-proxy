@@ -3,8 +3,6 @@
 
 # GitHub configuration and automation
 /.github/ @MaxTCodes
-/.github/workflows/ @MaxTCodes
-/.github/dependabot.yml @MaxTCodes
 /.github/ISSUE_TEMPLATE/ @MaxTCodes
 /.github/pull_request_template.md @MaxTCodes
 

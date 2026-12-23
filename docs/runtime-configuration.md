@@ -52,7 +52,7 @@ rollout.
 Do not commit credentials or API tokens. Store sensitive runtime values with Wrangler secrets and local `.dev.vars` or
 `.env` files.
 
-> **CI note:** GitHub Actions sets `ROBLOX_API_KEY` directly to the non-secret placeholder `ci-test-key` when running the test suite. CI does not read this value from repository variables and does not use a real Roblox Open Cloud API key. Real keys are required only for deployed runtime and production verification and must be stored as secrets.
+> **Test note:** `pnpm ship` sets `ROBLOX_API_KEY` to the non-secret placeholder `ci-test-key` for the test suite. Real keys are required only for deployed runtime and production verification and must be stored as secrets.
 
 | Secret           | Required | Purpose                                                                                                                                                                            | Billing and operational impact                                                                                                                                                |
 | ---------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

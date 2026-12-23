@@ -508,4 +508,4 @@ Use the request ID when correlating client failures with Worker logs and tracing
 
 - [`runtime-configuration.md`](./runtime-configuration.md) — Worker bindings, variables, secrets, and runtime settings.
 - [`asset-rollout-flags.md`](./asset-rollout-flags.md) — asset cache, coordinator, backpressure, and rollout behavior.
-- [`cd-secrets.md`](./cd-secrets.md) — production deployment credentials and GitHub environment configuration.
+- [`cd-secrets.md`](./cd-secrets.md) — how to deploy and the Cloudflare permissions it needs.

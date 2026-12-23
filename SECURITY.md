@@ -48,7 +48,7 @@ Security reports related to the following areas are in scope:
 - Unsafe parsing or rendering of upstream icon content.
 - Resource exhaustion or denial-of-service conditions caused by bounded request paths.
 - Secret handling and deployment configuration.
-- GitHub Actions and deployment supply-chain security.
+- Deployment supply-chain security.
 - Cloudflare Worker configuration that could expose protected resources.
 
 Reports about vulnerabilities that exist only in a third-party service or dependency should also be reported to the relevant upstream provider.

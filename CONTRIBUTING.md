@@ -28,7 +28,7 @@ Never add API tokens, secrets, private asset data, or production resource config
 
 ## Validation
 
-Before opening a pull request, run the same core checks used by CI:
+Pull requests are not checked automatically. Before opening one, run:
 
 ```sh
 pnpm typecheck
@@ -44,15 +44,13 @@ These commands verify:
 
 Fix failures before submitting the pull request.
 
-## Continuous integration
+`pnpm ship --check` runs all three on a clean commit, after installing from the lockfile. It sets `ROBLOX_API_KEY` to
+the placeholder `ci-test-key` for the tests.
 
-GitHub Actions runs type checking, Biome checks, and the coverage suite for pull requests and pushes to `main`.
+Production and live verification require a real `ROBLOX_API_KEY`. Keep real credentials in Wrangler secrets or an
+untracked `.env`.
 
-CI sets `ROBLOX_API_KEY` to the non-secret placeholder `ci-test-key`. CI does not use a real Roblox Open Cloud API key.
-
-Production and live verification require a real `ROBLOX_API_KEY`. Store real credentials with Wrangler secrets or the appropriate GitHub environment secret.
-
-Never commit credentials or store secrets as repository variables.
+Never commit credentials.
 
 ## Making a change
 

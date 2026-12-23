@@ -87,7 +87,7 @@ Repository-local operational documentation covers configuration that must stay s
 
 - [`docs/runtime-configuration.md`](./docs/runtime-configuration.md) — bindings, variables, secrets, and runtime configuration.
 - [`docs/asset-rollout-flags.md`](./docs/asset-rollout-flags.md) — asset resilience and rollout flags.
-- [`docs/cd-secrets.md`](./docs/cd-secrets.md) — production deployment credentials and GitHub environment requirements.
+- [`docs/cd-secrets.md`](./docs/cd-secrets.md) — how to deploy and the Cloudflare permissions it needs.
 - [`docs/api.md`](./docs/api.md) — public HTTP API behavior.
 
 ### Secrets
@@ -138,19 +138,15 @@ See [`docs/asset-rollout-flags.md`](./docs/asset-rollout-flags.md) for the compl
 
 ## Deployment
 
-Deploy the configured Worker with:
+Deploy the tip of `origin/main` from your machine:
 
 ```sh
-pnpm deploy
+pnpm ship
 ```
 
-The CD workflow deploys from the `production` GitHub Actions environment after CI succeeds for a push to `main`.
+It runs the checks, deploys and verifies. `pnpm ship --check` stops before deploying. Pushing to `main` deploys nothing.
 
-Before deployment, the workflow verifies that the tested commit is still the current `main` head. It performs the check again immediately before deployment so an older completed CI run cannot overwrite a newer revision.
-
-To prevent CD for a specific commit, place `[skip cd]` at the start or end of its commit message.
-
-See [`docs/cd-secrets.md`](./docs/cd-secrets.md) for the required GitHub environment configuration and Cloudflare permissions.
+See [`docs/cd-secrets.md`](./docs/cd-secrets.md) for the Cloudflare credentials it needs.
 
 ## Production verification
 
@@ -215,7 +211,7 @@ Optional verifier settings include:
 | `pnpm format`            | Check formatting with Biome.                                       |
 | `pnpm format:fix`        | Apply Biome formatting.                                            |
 | `pnpm cf-typegen`        | Regenerate Cloudflare binding types.                               |
-| `pnpm deploy`            | Deploy the Worker.                                                 |
+| `pnpm ship`              | Check, deploy and verify the tip of `origin/main`.                 |
 | `pnpm verify:production` | Verify a deployed Worker against configured Roblox asset fixtures. |
 
 ## Testing and quality
@@ -228,7 +224,7 @@ pnpm lint
 pnpm coverage
 ```
 
-CI runs type checking, Biome checks, and the coverage suite for pull requests and pushes to `main`.
+`pnpm ship --check` installs from the lockfile and runs all three.
 
 Coverage is enforced per source file.
 
@@ -258,7 +254,7 @@ Repository documentation is split by responsibility:
 | [`docs/api.md`](./docs/api.md)                                     | HTTP requests, responses, validation, providers, status codes, and caching behavior. |
 | [`docs/runtime-configuration.md`](./docs/runtime-configuration.md) | Cloudflare bindings, variables, secrets, and runtime settings.                       |
 | [`docs/asset-rollout-flags.md`](./docs/asset-rollout-flags.md)     | Asset resilience feature flags and rollout behavior.                                 |
-| [`docs/cd-secrets.md`](./docs/cd-secrets.md)                       | Production deployment credentials and GitHub environment configuration.              |
+| [`docs/cd-secrets.md`](./docs/cd-secrets.md)                       | How to deploy and the Cloudflare permissions it needs.                               |
 
 Broader Rayfield documentation belongs in the Sirius documentation repository.
 
